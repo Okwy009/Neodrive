@@ -119,6 +119,7 @@ a[href="index.html"][style*="font-size: 14px; color: #B7BAC0"]{display:none}
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #B7BAC0">Email<input type="email" autocomplete="email" required value="{{email}}" onChange="{{setEmail}}" style="min-height: 50px; padding: 0 14px; border-radius: 12px; border: 1px solid #3A3F47; background: #15171B; color: #F2F1EC; font: inherit"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #B7BAC0">Password (at least 8 characters)<input type="password" autocomplete="new-password" required minlength="8" value="{{password}}" onChange="{{setPassword}}" style="min-height: 50px; padding: 0 14px; border-radius: 12px; border: 1px solid #3A3F47; background: #15171B; color: #F2F1EC; font: inherit"></label>
 <button type="submit" disabled="{{busy}}" style="min-height: 52px; border: 0; border-radius: 999px; background: #D6B370; color: #0B0C0E; font: inherit; font-weight: 600; cursor: pointer">Create account</button>
+<p style="margin: 0; font-size: 14px; color: #B7BAC0; text-align: center">Already have an account? <button type="button" onClick="{{toPassword}}" style="background: none; border: 0; padding: 0; font: inherit; font-size: 14px; color: #F2F1EC; font-weight: 600; cursor: pointer">Sign in</button></p>
 </form>
 </sc-if>
 <sc-if value="{{isCheckEmail}}" hint-placeholder-val="{{ false }}">
@@ -425,7 +426,13 @@ class Component extends DCLogic {
       }
       if (s.screen === 'register') {
         if (s.password.length < 8) throw new Error('Password must be at least 8 characters.');
-        const r = await this.auth.signUp(s.name.trim(), s.email.trim(), s.password, this.next);
+        let r;
+        try {
+          r = await this.auth.signUp(s.name.trim(), s.email.trim(), s.password, this.next);
+        } catch (err) {
+          if (/already exists/i.test(err.message)) return this.setState({ screen: 'password', password: '', info: 'You already have an account with this email. Sign in below.' });
+          throw err;
+        }
         if (r.needsConfirmation) return this.setState({ screen: 'checkEmail', password: '' });
         return this.afterSignIn(await this.auth.getUser());
       }
