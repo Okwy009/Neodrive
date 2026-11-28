@@ -113,11 +113,11 @@ input[type=range]{accent-color:#D6B370}
 </div>
 </div>
 
-<a href="car.html" aria-label="View the Vantor Eon GT" style="text-decoration: none; display: block; position: relative; border-radius: 28px; overflow: hidden; border: 1px solid #22252B; background: radial-gradient(120% 90% at 50% 100%, #2A2D33 0%, #15171B 45%, #0E0F12 100%)">
+<a href="car.html" aria-label="View the Tesla Cybercab" style="text-decoration: none; display: block; position: relative; border-radius: 28px; overflow: hidden; border: 1px solid #22252B; background: radial-gradient(120% 90% at 50% 100%, #2A2D33 0%, #15171B 45%, #0E0F12 100%)">
 <div style="padding: 28px 32px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px">
 <div style="display: flex; flex-direction: column; gap: 4px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #D6B370; letter-spacing: 0.1em; text-transform: uppercase">Featured · New 2026</span>
-<span style="font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 28px; text-transform: uppercase">Vantor Eon GT</span>
+<span style="font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 28px; text-transform: uppercase">Tesla Cybercab</span>
 </div>
 <span style="align-self: flex-start; padding: 10px 16px; border: 1px solid #3A3F47; border-radius: 999px; font-weight: 600; font-size: 14px">View car →</span>
 </div>
@@ -143,12 +143,12 @@ input[type=range]{accent-color:#D6B370}
 <circle cx="236" cy="262" r="10" fill="#D6B370"></circle><circle cx="796" cy="262" r="10" fill="#D6B370"></circle>
 </svg>
 <span class="nd-slot-label">Photo slot · 2400 × 800 · assets/cars/hero.jpg</span>
-<div class="nd-photo ph-hero" role="img" aria-label="Featured car photo"></div>
+<div class="nd-photo ph-hero" role="img" aria-label="Gold Tesla Cybercab with its butterfly door open"></div>
 </div>
 <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1px solid #262A30">
-<div style="padding: 18px 32px; border-right: 1px solid #262A30"><dt style="font-size: 12px; color: #8D9199">Range (WLTP)</dt><dd style="margin: 4px 0 0; font-weight: 600; font-size: 18px">612 km</dd></div>
-<div style="padding: 18px 32px; border-right: 1px solid #262A30"><dt style="font-size: 12px; color: #8D9199">0–100 km/h</dt><dd style="margin: 4px 0 0; font-weight: 600; font-size: 18px">4.1 s</dd></div>
-<div style="padding: 18px 32px; border-right: 1px solid #262A30"><dt style="font-size: 12px; color: #8D9199">10–80% charge</dt><dd style="margin: 4px 0 0; font-weight: 600; font-size: 18px">22 min</dd></div>
+<div style="padding: 18px 32px; border-right: 1px solid #262A30"><dt style="font-size: 12px; color: #8D9199">Range (EPA)</dt><dd style="margin: 4px 0 0; font-weight: 600; font-size: 18px">279 mi</dd></div>
+<div style="padding: 18px 32px; border-right: 1px solid #262A30"><dt style="font-size: 12px; color: #8D9199">Power</dt><dd style="margin: 4px 0 0; font-weight: 600; font-size: 18px">219 hp</dd></div>
+<div style="padding: 18px 32px; border-right: 1px solid #262A30"><dt style="font-size: 12px; color: #8D9199">Charging</dt><dd style="margin: 4px 0 0; font-weight: 600; font-size: 18px">Wireless</dd></div>
 <div style="padding: 18px 32px"><dt style="font-size: 12px; color: #8D9199">Delivered from</dt><dd style="margin: 4px 0 0; font-weight: 600; font-size: 18px">{{heroPrice}} · {{heroMonthly}}/mo</dd></div>
 </dl>
 </a>
@@ -439,7 +439,7 @@ class Component extends DCLogic {
       menuIcon: s.menu ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
       toggleMenu: () => this.setState({ menu: !s.menu }), closeMenu: () => this.setState({ menu: false }),
       countLabel: cars.length + (cars.length === 1 ? ' car' : ' cars'),
-      heroPrice: fmt(68900), heroMonthly: fmt(pmt(68900, 20, 48, 7.9)),
+      heroPrice: fmt(29990), heroMonthly: fmt(pmt(29990, 20, 48, 7.9)),
       monthly: fmt(pay), interest: fmt(totalPay - s.price), total: fmt(totalPay)
     };
   }
