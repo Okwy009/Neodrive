@@ -36,6 +36,7 @@ input[type=range]{accent-color:#D6B370}
 .ph-tesla-model-x-plaid{background-image:url(assets/cars/tesla-model-x-plaid.jpg)}
 .ph-tesla-model-x-dual-motor-awd{background-image:url(assets/cars/tesla-model-x-dual-motor-awd.jpg)}
 .ph-tesla-roadster-performance{background-image:url(assets/cars/tesla-roadster-performance.jpg)}
+.ph-tesla-cybercab{background-image:url(assets/cars/tesla-cybercab.jpg)}
 .nd-menu-btn{display:none}
 @media (min-width: 761px){.nd-mobile{display:none !important}}
 @media (max-width: 760px){
@@ -202,7 +203,7 @@ input[type=range]{accent-color:#D6B370}
 </div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px">
-<sc-for list="{{cars}}" as="car" hint-placeholder-count="8">
+<sc-for list="{{cars}}" as="car" hint-placeholder-count="9">
 <article style="background: #15171B; border: 1px solid #262A30; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
 <div style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; display: flex; align-items: center; box-sizing: border-box; background: radial-gradient(110% 80% at 50% 100%, #2A2D33 0%, #1A1C21 55%, #141619 100%); padding: 14px 14px 6px">
 <span style="{{car.tagStyle}}">{{car.cond}}</span>
@@ -376,7 +377,8 @@ class Component extends DCLogic {
       { name: 'Tesla Model S Signature Edition', cond: 'Pre-owned', meta: '2026 · 1 of 250 Limited Edition', range: '368 mi', k2: 'Power', v2: '1,020 hp', charge: '250 kW', price: 159420, paint: '#5E1F26', shape: sedan, alt: 'Garnet Red Tesla Model S Signature' },
       { name: 'Tesla Model X Plaid', cond: 'New', meta: '2026 · 0 mi · Tri-Motor AWD', range: '335 mi', k2: 'Power', v2: '1,020 hp', charge: '250 kW', price: 114990, paint: '#D9D6CF', shape: suv, alt: 'White Tesla Model X Plaid SUV' },
       { name: 'Tesla Model X Dual-Motor AWD', cond: 'New', meta: '2026 · 0 mi · Falcon Doors', range: '352 mi', k2: 'Power', v2: '670 hp', charge: '250 kW', price: 99990, paint: '#C0C4CC', shape: suv, alt: 'White Tesla Model X SUV' },
-      { name: 'Tesla Roadster Performance', cond: 'New', meta: '2026 · Next Gen Supercar', range: '300+ mi', k2: 'Power', v2: '1,500 hp', charge: '350 kW', price: 200000, paint: '#E2E5EB', shape: hatch, alt: 'Pearl white Tesla Roadster supercar' }
+      { name: 'Tesla Roadster Performance', cond: 'New', meta: '2026 · Next Gen Supercar', range: '300+ mi', k2: 'Power', v2: '1,500 hp', charge: '350 kW', price: 200000, paint: '#E2E5EB', shape: hatch, alt: 'Pearl white Tesla Roadster supercar' },
+      { name: 'Tesla Cybercab', cond: 'New', meta: '2026 · 0 mi · Autonomous 2-seater', range: '279 mi', k2: 'Power', v2: '219 hp', charge: 'Wireless', price: 29990, paint: '#C9A45C', shape: hatch, alt: 'Gold Tesla Cybercab with butterfly doors' }
     ];
     const list = s.cond === 'All' ? all : all.filter((c) => c.cond === s.cond);
     const cars = list.map((c) => ({
@@ -426,6 +428,7 @@ class Component extends DCLogic {
       { tag: 'Next-Gen', color: teal, text: 'Tesla Roadster Performance · 0–60 in <1.0s' },
       { tag: 'Pre-owned', color: grey, text: 'Tesla Model S Dual-Motor AWD · 410 mi range' },
       { tag: 'New in', color: gold, text: 'Tesla Model X Plaid · 1,020 hp · ' + fmt(114990) },
+      { tag: 'New in', color: gold, text: 'Tesla Cybercab · 279 mi range · ' + fmt(29990) },
       { tag: 'Finance', color: teal, text: 'Fixed monthly payments from 7.9% APR (example)' }
     ];
     const tick = news.map((n) => ({ ...n, hidden: 'false' })).concat(news.map((n) => ({ ...n, hidden: 'true' })));
